@@ -22,7 +22,8 @@
         "VIBRATE"
       ],
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.fit"
+      "package": "com.anonymous.fit",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -31,6 +32,7 @@
       "expo-router",
       "expo-sqlite",
       "expo-font",
+      "./plugins/with-android-release-signing",
       [
         "expo-notifications",
         {
