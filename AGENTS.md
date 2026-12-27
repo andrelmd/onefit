@@ -24,6 +24,7 @@ npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
 npm run format              # format with Prettier (run at the end of every fix)
 npm run lint                # lint (run at the end of every fix)
+npm run lint:commit         # validate the last commit message with commitlint
 ```
 
 - **Always run Prettier and lint at the end of every fix/task**, before declaring it complete.
@@ -111,7 +112,8 @@ Follow the **Red → Green → Refactor** cycle strictly for every new feature a
 
 ## Git Workflow (Semantic & Atomic Commits)
 
-- **Semantic commits are mandatory:** Every commit message must follow Conventional Commits `<type>(<optional-scope>): <short imperative summary>`. Never commit with a free-form or non-semantic message.
+- **Commitlint + Husky installed:** Conventional Commits are enforced automatically via commitlint (`@commitlint/config-conventional` configured in `commitlint.config.cjs`) and a Husky `commit-msg` hook (`.husky/commit-msg`), installed by the `prepare` script on `npm install`. Invalid commit messages are rejected; fix the message instead of bypassing the hook with `--no-verify`. Validate the latest commit manually with `npm run lint:commit`.
+- **Semantic commits are mandatory:** Every commit message must follow Conventional Commits `<type>(<optional-scope>): <short imperative summary>` and must pass commitlint. Never commit with a free-form or non-semantic message.
 - **Imperative title:** The commit summary must always be written in the imperative present tense, in lowercase, with no trailing period (e.g. `add`, `fix`, `remove` — never `added`, `fixes`, `adding`).
   - Allowed types: `feat`, `fix`, `refactor`, `test`, `docs`, `style`, `perf`, `chore`, `ci`, `build`.
   - Examples: `feat(auth): add biometric login hook`, `fix(router): prevent duplicate screen push`, `test(cart): cover empty state calculation`.
@@ -149,5 +151,5 @@ Before declaring any task complete, verify all of the following:
 3. Linting passes with zero errors (`npx expo lint`).
 4. Typechecking passes with zero errors (`npx tsc --noEmit`).
 5. Code follows DRY, SOLID, Clean Code, and the Angular naming/folder conventions above.
-6. Changes are committed atomically using semantic Conventional Commits with an imperative-mood title.
+6. Changes are committed atomically using semantic Conventional Commits with an imperative-mood title accepted by commitlint/Husky.
 7. Any `feat`, `fix`, `chore`, or `ci` work was done on its own new branch, not directly on `main`/`master`.
