@@ -22,12 +22,7 @@ npx tsc --noEmit            # typecheck
 npm test                    # run test suite (or project's configured test runner)
 npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
-npm run format              # format with Prettier (run at the end of every fix)
-npm run lint                # lint (run at the end of every fix)
 ```
-
-- **Always run Prettier and lint at the end of every fix/task**, before declaring it complete.
-- **Never manually alter or fight the formatting:** do not hand-edit formatting, reformat unrelated files, or change `.prettierrc`/lint config to work around rules. Let Prettier and ESLint apply the project's established formatting and lint rules.
 
 ## Engineering Standards (SOLID, Clean Code & DRY)
 
@@ -145,9 +140,8 @@ Follow the **Red → Green → Refactor** cycle strictly for every new feature a
 Before declaring any task complete, verify all of the following:
 
 1. All unit/integration tests pass (`npm test` / `bun test`).
-2. Prettier was run at the end of the fix (`npm run format` / `npm run format:check`) without manually altering the project's formatting.
-3. Linting passes with zero errors (`npx expo lint`).
-4. Typechecking passes with zero errors (`npx tsc --noEmit`).
-5. Code follows DRY, SOLID, Clean Code, and the Angular naming/folder conventions above.
-6. Changes are committed atomically using semantic Conventional Commits with an imperative-mood title.
-7. Any `feat`, `fix`, `chore`, or `ci` work was done on its own new branch, not directly on `main`/`master`.
+2. Linting passes with zero errors (`npx expo lint`).
+3. Typechecking passes with zero errors (`npx tsc --noEmit`).
+4. Code follows DRY, SOLID, Clean Code, and the Angular naming/folder conventions above.
+5. Changes are committed atomically using semantic Conventional Commits with an imperative-mood title.
+6. Any `feat`, `fix`, `chore`, or `ci` work was done on its own new branch, not directly on `main`/`master`.
